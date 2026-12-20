@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../providers/tagihan_provider.dart';
 import '../widgets/tagihan_card.dart';
 import 'form_tagihan_screen.dart';
+import 'detail_tagihan_screen.dart';
 
 class DaftarTagihanScreen extends StatelessWidget {
   const DaftarTagihanScreen({super.key});
@@ -66,7 +67,7 @@ class DaftarTagihanScreen extends StatelessWidget {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => FormTagihanScreen(tagihan: tagihan),
+               builder: (_) => DetailTagihanScreen(tagihan: tagihan),
               ),
             );
           },
