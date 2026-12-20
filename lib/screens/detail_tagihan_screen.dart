@@ -26,6 +26,32 @@ class DetailTagihanScreen extends StatelessWidget {
     );
   }
 
+  // Dialog konfirmasi sebelum menghapus
+  Future<void> _konfirmasiHapus(BuildContext context, Tagihan data) async {
+    final yakin = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Hapus tagihan?'),
+        content: Text('Tagihan "${data.nama}" akan dihapus permanen.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+
+    if (yakin == true && context.mounted) {
+      await context.read<TagihanProvider>().hapusTagihan(data.id!);
+      if (context.mounted) Navigator.pop(context);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     // Ambil versi terbaru dari provider, supaya ikut berubah setelah diedit
@@ -79,6 +105,12 @@ class DetailTagihanScreen extends StatelessWidget {
             },
             icon: const Icon(Icons.edit),
             label: const Text('Ubah'),
+          ),
+          const SizedBox(height: 8),
+          TextButton.icon(
+            onPressed: () => _konfirmasiHapus(context, data),
+            icon: const Icon(Icons.delete, color: Colors.red),
+            label: const Text('Hapus', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
