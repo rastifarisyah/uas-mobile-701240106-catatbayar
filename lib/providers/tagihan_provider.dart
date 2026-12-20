@@ -47,7 +47,21 @@ class TagihanProvider extends ChangeNotifier {
     await _db.ubahTagihan(tagihan);
     await muatTagihan();
   }
-
+  
+  // UPDATE status lunas / belum bayar
+  Future<void> ubahStatusBayar(Tagihan t) async {
+    await ubahTagihan(
+      Tagihan(
+        id: t.id,
+        nama: t.nama,
+        kategori: t.kategori,
+        nominal: t.nominal,
+        tanggalJatuhTempo: t.tanggalJatuhTempo,
+        sudahBayar: !t.sudahBayar,
+        catatan: t.catatan,
+      ),
+    );
+  }
   // DELETE
   Future<void> hapusTagihan(int id) async {
     await _db.hapusTagihan(id);
