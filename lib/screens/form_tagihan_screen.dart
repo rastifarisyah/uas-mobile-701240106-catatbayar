@@ -105,7 +105,16 @@ class _FormTagihanScreenState extends State<FormTagihanScreen> {
       } else {
         await provider.tambahTagihan(data);
       }
-      if (!mounted) return;
+            if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            _modeUbah
+                ? 'Tagihan berhasil diubah'
+                : 'Tagihan berhasil ditambahkan',
+          ),
+        ),
+      );
       Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
