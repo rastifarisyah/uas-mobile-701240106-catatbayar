@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../providers/tagihan_provider.dart';
+import '../theme/app_colors.dart';
+import '../widgets/header_app_bar.dart';
 import '../widgets/tagihan_card.dart';
 import 'detail_tagihan_screen.dart';
 
@@ -13,7 +15,7 @@ class BerandaScreen extends StatelessWidget {
     final provider = context.watch<TagihanProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('CatatBayar')),
+      appBar: const HeaderAppBar(judul: 'CatatBayar'),
       body: _buildBody(context, provider),
     );
   }
@@ -49,25 +51,47 @@ class BerandaScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('Total belum dibayar'),
-                const SizedBox(height: 8),
-                Text(
-                  rupiah.format(provider.totalBelumBayar),
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium
-                      ?.copyWith(fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 4),
-                Text('${provider.belumBayar.length} tagihan belum lunas'),
-              ],
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [AppColors.teal, AppColors.tealGelap],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
             ),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: AppColors.cokelatTua, width: 2),
+            boxShadow: const [
+              BoxShadow(
+                color: AppColors.bayanganCokelat,
+                blurRadius: 0,
+                offset: Offset(3, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Total belum dibayar',
+                style: TextStyle(color: AppColors.krem),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                rupiah.format(provider.totalBelumBayar),
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.amber,
+                    ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '${provider.belumBayar.length} tagihan belum lunas',
+                style: TextStyle(
+                  color: AppColors.krem.withValues(alpha: 0.9),
+                ),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 16),

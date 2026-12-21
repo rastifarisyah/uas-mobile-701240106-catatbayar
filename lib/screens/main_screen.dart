@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import 'beranda_screen.dart';
 import 'daftar_tagihan_screen.dart';
 
@@ -19,6 +20,8 @@ class _MainScreenState extends State<MainScreen> {
     return Scaffold(
       body: IndexedStack(index: _indeks, children: _halaman),
       bottomNavigationBar: NavigationBar(
+        backgroundColor: Colors.white,
+        indicatorColor: AppColors.amber.withValues(alpha: 0.35),
         selectedIndex: _indeks,
         onDestinationSelected: (i) => setState(() => _indeks = i),
         destinations: const [

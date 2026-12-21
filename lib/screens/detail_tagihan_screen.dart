@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../models/tagihan.dart';
 import '../providers/tagihan_provider.dart';
+import '../widgets/header_app_bar.dart';
 import 'form_tagihan_screen.dart';
 
 class DetailTagihanScreen extends StatelessWidget {
@@ -69,7 +70,7 @@ class DetailTagihanScreen extends StatelessWidget {
     final tanggal = DateFormat('dd/MM/yyyy').format(data.tanggalJatuhTempo);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Detail Tagihan')),
+      appBar: const HeaderAppBar(judul: 'Detail Tagihan'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

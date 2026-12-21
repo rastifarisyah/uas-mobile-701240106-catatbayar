@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/tagihan_provider.dart';
 import 'screens/main_screen.dart';
+import 'theme/app_colors.dart';
 
 void main() {
   runApp(
@@ -20,7 +21,14 @@ class CatatBayarApp extends StatelessWidget {
     return MaterialApp(
       title: 'CatatBayar',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
+            theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColors.teal,
+          secondary: AppColors.amber,
+        ),
+        scaffoldBackgroundColor: AppColors.krem,
+      ),
       home: const MainScreen(),
     );
   }

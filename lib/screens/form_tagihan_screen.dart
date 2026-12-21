@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../models/tagihan.dart';
 import '../providers/tagihan_provider.dart';
+import '../widgets/header_app_bar.dart';
 
 class FormTagihanScreen extends StatefulWidget {
   final Tagihan? tagihan; // null = tambah, terisi = ubah
@@ -105,7 +106,7 @@ class _FormTagihanScreenState extends State<FormTagihanScreen> {
       } else {
         await provider.tambahTagihan(data);
       }
-            if (!mounted) return;
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -128,8 +129,8 @@ class _FormTagihanScreenState extends State<FormTagihanScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_modeUbah ? 'Ubah Tagihan' : 'Tambah Tagihan'),
+      appBar: HeaderAppBar(
+        judul: _modeUbah ? 'Ubah Tagihan' : 'Tambah Tagihan',
       ),
       body: Form(
         key: _formKey,

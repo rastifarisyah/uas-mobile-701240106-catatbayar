@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/tagihan.dart';
 import '../providers/tagihan_provider.dart';
+import '../theme/app_colors.dart';
+import '../widgets/header_app_bar.dart';
 import '../widgets/tagihan_card.dart';
 import 'form_tagihan_screen.dart';
 import 'detail_tagihan_screen.dart';
@@ -32,9 +34,12 @@ class _DaftarTagihanScreenState extends State<DaftarTagihanScreen> {
     final provider = context.watch<TagihanProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Daftar Tagihan')),
+      appBar: const HeaderAppBar(judul: 'Daftar Tagihan'),
       body: _buildBody(context, provider),
       floatingActionButton: FloatingActionButton(
+        backgroundColor: AppColors.amber,
+        foregroundColor: Colors.black87,
+        shape: const CircleBorder(),
         onPressed: () {
           Navigator.push(
             context,
