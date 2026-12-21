@@ -17,11 +17,32 @@ class TagihanCard extends StatelessWidget {
     );
     final tanggal = DateFormat('dd/MM/yyyy').format(tagihan.tanggalJatuhTempo);
 
+    // Terlambat = belum bayar dan tanggal jatuh tempo sudah lewat
+    final sekarang = DateTime.now();
+    final hariIni = DateTime(sekarang.year, sekarang.month, sekarang.day);
+    final terlambat =
+        !tagihan.sudahBayar && tagihan.tanggalJatuhTempo.isBefore(hariIni);
+
+    String status;
+    Color? warnaStatus;
+    if (tagihan.sudahBayar) {
+      status = 'Lunas';
+    } else if (terlambat) {
+      status = 'Terlambat';
+      warnaStatus = Colors.red;
+    } else {
+      status = 'Belum bayar';
+    }
+
     return Card(
       child: ListTile(
         onTap: onTap,
         leading: CircleAvatar(
-          child: Icon(tagihan.sudahBayar ? Icons.check : Icons.receipt_long),
+          backgroundColor: terlambat ? Colors.red.shade100 : null,
+          child: Icon(
+            tagihan.sudahBayar ? Icons.check : Icons.receipt_long,
+            color: terlambat ? Colors.red : null,
+          ),
         ),
         title: Text(tagihan.nama),
         subtitle: Text('${tagihan.kategori} • Jatuh tempo $tanggal'),
@@ -33,7 +54,13 @@ class TagihanCard extends StatelessWidget {
               rupiah.format(tagihan.nominal),
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            Text(tagihan.sudahBayar ? 'Lunas' : 'Belum bayar'),
+            Text(
+              status,
+              style: TextStyle(
+                color: warnaStatus,
+                fontWeight: terlambat ? FontWeight.bold : null,
+              ),
+            ),
           ],
         ),
       ),
