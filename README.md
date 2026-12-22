@@ -85,7 +85,10 @@ Catatan: paket `sqflite` tidak berjalan di web, jadi gunakan perangkat atau emul
 
 ## Unduh APK
 
-<tautan-github-releases>
+Unduh file APK release di halaman Releases:
+[CatatBayar v1.0.0](https://github.com/rastifarisyah/uas-mobile-701240106-catatbayar/releases/tag/v1.0.0)
+
+Pada halaman tersebut, klik file `CatatBayar_701240106_v1.0.0.apk` di bagian Assets untuk mengunduh.
 
 ## Video Penjelasan
 
